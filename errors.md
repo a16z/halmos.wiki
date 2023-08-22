@@ -35,4 +35,4 @@ function check_NoBackdoor(bytes4 selector) {
 }
 ```
 
-We plan to provide additional halmos cheatcodes that can improve usability when making an arbitrary external call.
+We plan to provide additional halmos cheatcodes (e.g., [this](https://github.com/a16z/halmos-cheatcodes/issues/3)) that can improve usability when making an arbitrary external call.
