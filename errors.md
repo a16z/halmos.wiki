@@ -1,4 +1,4 @@
-# Error messages
+This page explains common error messages from Halmos and how to avoid them.
 
 ## symbolic CALLDATALOAD offset
 
