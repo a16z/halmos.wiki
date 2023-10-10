@@ -9,6 +9,15 @@ It seems you've encountered a halmos bug or limitation! Some options:
 1. [file a new issue](https://github.com/a16z/halmos/issues) (please provide as many details as possible)
 
 
+# loop-bound
+
+To avoid the [path explosion problem](https://en.wikipedia.org/wiki/Path_explosion), halmos performs bounded analysis. This message means that you have hit such a bound, and so the exploration of all possible paths has been cut short. 
+
+Workarounds:
+- you can try reducing the complexity of the code under test, in particular around looping and branching
+- you can try increasing the loop bound with the `--loop` option (but results may take longer)
+
+
 # unsupported-opcode
 
 During execution, the EVM in Halmos encountered an opcode that it does not support yet. Some of these are already known, see the [existing issue](https://github.com/a16z/halmos/issues/129). 
