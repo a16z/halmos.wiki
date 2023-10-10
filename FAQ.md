@@ -41,37 +41,37 @@ Then, a mock `counter` contract can be created using the `vm.etch()` and `vm.sto
 1. Then, set the bytecode of `counter` to the deployed bytecode:
    (Replace `<bytecode>` with the actual bytecode of the `Counter` contract from the mainnet.)
    ```
-    vm.etch(address(counter), <bytecode>);
+   vm.etch(address(counter), <bytecode>);
    ```
 
 1. Next, initialize the storage slots to reflect the current state values:
    ```
-        // counter.total = 12
-        vm.store(address(counter), bytes32(counter_total_slot), bytes32(uint(12)));
+   // counter.total = 12
+   vm.store(address(counter), bytes32(counter_total_slot), bytes32(uint(12)));
 
-        // counter.map[0x1001] = 7
-        vm.store(address(counter), keccak256(abi.encode(address(0x1001), counter_map_slot)), bytes32(uint(7)));
+   // counter.map[0x1001] = 7
+   vm.store(address(counter), keccak256(abi.encode(address(0x1001), counter_map_slot)), bytes32(uint(7)));
 
-        // counter.map[0x1002] = 5
-        vm.store(address(counter), keccak256(abi.encode(address(0x1002), counter_map_slot)), bytes32(uint(5)));
+   // counter.map[0x1002] = 5
+   vm.store(address(counter), keccak256(abi.encode(address(0x1002), counter_map_slot)), bytes32(uint(5)));
    ```
    where the slot numbers can be identified in the `storageLayout` section in Counter.json:
    ```
-    uint counter_total_slot = 0;
-    uint counter_map_slot = 1;
+   uint counter_total_slot = 0;
+   uint counter_map_slot = 1;
    ```
 
    - Note that when setting storage for mappings or arrays, their slots should be constructed using `keccak256` directly, rather than relying on precomputed hash values. This is because the hash function used internally during symbolic execution differs from the standard `keccak256`.
 
      For example, the following will NOT work as expected in Halmos:
      ```
-        /* DO NOT THIS:
-        // counter.map[0x1001] = 7
-        vm.store(address(counter), bytes32(0xf04c2c5f6f9b62a2b5225d778c263b65e9f9e981a3c2cee9583d90b6a62a361c), bytes32(uint(7)));
+     /* DO NOT THIS:
+     // counter.map[0x1001] = 7
+     vm.store(address(counter), bytes32(0xf04c2c5f6f9b62a2b5225d778c263b65e9f9e981a3c2cee9583d90b6a62a361c), bytes32(uint(7)));
 
-        // counter.map[0x1002] = 5
-        vm.store(address(counter), bytes32(0x292339123265925891d3d1c06602cc560d8bb722fcb2db8d37c0fc7a3456fc09), bytes32(uint(5)));
-        */
+     // counter.map[0x1002] = 5
+     vm.store(address(counter), bytes32(0x292339123265925891d3d1c06602cc560d8bb722fcb2db8d37c0fc7a3456fc09), bytes32(uint(5)));
+     */
      ```
 
 Now, you can test whether the mock contract has been correctly initialized:
