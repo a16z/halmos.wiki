@@ -56,7 +56,7 @@ Then, a mock `counter` contract can be created using the `vm.etch()` and `vm.sto
    vm.store(address(counter), keccak256(abi.encode(address(0x1002), counter_map_slot)), bytes32(uint(5)));
    ```
    where the slot numbers can be identified in the `storageLayout` section in Counter.json:
-   ```
+   ```solidity
    uint counter_total_slot = 0;
    uint counter_map_slot = 1;
    ```
