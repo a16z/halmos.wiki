@@ -64,7 +64,7 @@ Then, a mock `counter` contract can be created using the `vm.etch()` and `vm.sto
    - Note that when setting storage for mappings or arrays, their slots should be constructed using `keccak256` directly, rather than relying on precomputed hash values. This is because the hash function used internally during symbolic execution differs from the standard `keccak256`.
 
      For example, the following will NOT work as expected in Halmos:
-     ```
+     ```solidity
      /* ❌ DO NOT THIS:
      // counter.map[0x1001] = 7
      vm.store(address(counter), bytes32(0xf04c2c5f6f9b62a2b5225d778c263b65e9f9e981a3c2cee9583d90b6a62a361c), bytes32(uint(7)));
