@@ -9,7 +9,7 @@ Please feel free to share examples that illustrate the use cases you have in min
 To simulate mainnet forking, you can create mock contracts that are initialized based on the current state of deployed contracts.
 
 For example, consider the following contract:
-```
+```solidity
 contract Counter {
     uint public total; // slot 0
 
@@ -30,22 +30,22 @@ Suppose that the current state of the `Counter` contract on mainnet is:
 Then, a mock `counter` contract can be created using the `vm.etch()` and `vm.store()` cheatcodes as follows.
 
 1. First, create a new (empty) contract:
-   ```
+   ```solidity
    Counter counter = Counter(address(new EmptyContract()));
    ```
    where `EmptyContract` serves as a dummy placeholder contract:
-   ```
+   ```solidity
    contract EmptyContract { }
    ```
 
 1. Then, set the bytecode of `counter` to the deployed bytecode:
    (Replace `<bytecode>` with the actual bytecode of the `Counter` contract from the mainnet.)
-   ```
+   ```solidity
    vm.etch(address(counter), <bytecode>);
    ```
 
 1. Next, initialize the storage slots to reflect the current state values:
-   ```
+   ```solidity
    // counter.total = 12
    vm.store(address(counter), bytes32(counter_total_slot), bytes32(uint(12)));
 
@@ -65,7 +65,7 @@ Then, a mock `counter` contract can be created using the `vm.etch()` and `vm.sto
 
      For example, the following will NOT work as expected in Halmos:
      ```
-     /* DO NOT THIS:
+     /* ❌ DO NOT THIS:
      // counter.map[0x1001] = 7
      vm.store(address(counter), bytes32(0xf04c2c5f6f9b62a2b5225d778c263b65e9f9e981a3c2cee9583d90b6a62a361c), bytes32(uint(7)));
 
@@ -75,7 +75,7 @@ Then, a mock `counter` contract can be created using the `vm.etch()` and `vm.sto
      ```
 
 Now, you can test whether the mock contract has been correctly initialized:
-```        
+```solidity
     function check_setup() public {
         assertEq(counter.total(), 12);
         assertEq(counter.map(address(0x1001)), 7);
@@ -85,7 +85,7 @@ Now, you can test whether the mock contract has been correctly initialized:
 ```
 
 You can also test contract invariants using the mock contract:
-```
+```solidity
     function check_invariant(address user) public {
         // for any user, map[user] <= total
         assertLe(counter.map(user), counter.total());
