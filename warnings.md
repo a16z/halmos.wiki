@@ -27,15 +27,11 @@ Please consider implementing the missing opcode and opening a pull request, addi
 
 # counterexample-invalid
 
-As a first step you can try again with adding the --print-potential-counterexample option, as suggested in the message. this will reveal the hidden counterexample, but please note that it may not be valid.
+halmos employs SMT solvers to search for counterexamples. But if the bytecode includes nonlinear arithmetic (division, multiplication, modulo, exponentiation...), the SMT solvers might become very slow, even if they are not relevant to assertions. To mitigate this, the nonlinear arithmetic reasoning is disabled by default, but this can sometimes result in generating invalid counterexamples.
 
-If the counterexample doesn't make sense, you can try again with the `--solver-subprocess` option (but without `--solver-parallel`). This may take a long time, but should produce valid output.
+There is a known case where this can happen if the contract code contains exponentiation (e.g. `x ** 4`, `EXP` EVM instruction). In this case, the following option may be helpful:
 
---
-
-Extra context: halmos employs SMT solvers to search for counterexamples. But if the bytecode includes nonlinear arithmetic (i.e., division, multiplication, modulo), the SMT solvers might become very slow, even if they are not relevant to assertions. To mitigate this, the nonlinear arithmetic reasoning is disabled by default, but this can sometimes result in generating invalid counterexamples.
-
-Adding the `--solver-subprocess` option re-enables the nonlinear arithmetic reasoning, which might be able to produce a valid counterexample, if any. Not that due to the limitations of SMT solvers, it may not finish in a reasonable amount of time in some cases.
+    --smt-exp-by-const N  interpret constant power up to N (default: 2)
 
 
 # counterexample-unknown
