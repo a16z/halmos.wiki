@@ -11,6 +11,7 @@ In case of test parameters, the size of dynamic arrays can be specified using th
 However, when a function is invoked via a low-level call, symbolic-sized arrays might accidentally be provided, leading to this error.
 
 For example, suppose an arbitrary external call is made to an ERC721 token as follows:
+
 ```solidity
 function check_NoBackdoor(bytes4 selector) {
     bytes memory args = svm.createBytes(1024, 'args');
@@ -23,6 +24,7 @@ Since the function selector is symbolic, all external functions will be invoked 
 However, the error will occur when decoding `args` for the `ERC721.safeTransferFrom(address,address,uint256,bytes)` function, because the size of the fourth argument `bytes` is given as symbolic.
 
 This error can be avoided by explicitly constructing the arguments for the safeTransferFrom function as follows:
+
 ```solidity
 function check_NoBackdoor(bytes4 selector) {
     bytes memory args;
