@@ -36,3 +36,12 @@ function check_NoBackdoor(bytes4 selector) {
 ```
 
 We plan to provide additional halmos cheatcodes (e.g., [this](https://github.com/a16z/halmos-cheatcodes/issues/3)) that can improve usability when making an arbitrary external call.
+
+
+## Error: setUp() failed: ValueError: constructor: # of paths: 2
+
+Halmos expects a single path out of the constructor, otherwise it's not clear what the starting state should be. 
+
+Solutions:
+- avoid executing code in the constructor, especially if it introduces potential failure conditions. Instead, move it to `setUp()` and add `vm.assume()` calls to rule out the paths you don't want.
+- run with `halmos --solver-timeout-branching 0` (see [non-determinism](https://github.com/a16z/halmos/wiki/FAQ#is-halmos-deterministic))
