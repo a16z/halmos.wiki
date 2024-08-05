@@ -93,3 +93,9 @@ You can also test contract invariants using the mock contract:
 ```
 
 The full example can be found at: https://github.com/a16z/halmos/blob/main/examples/simple/test/Fork.t.sol
+
+### Is Halmos deterministic?
+
+In theory: yes. In practice: no. Halmos itself has no random elements and re-running on the same inputs should provide the same outputs. However, Halmos does invoke external solvers with unpredictable timings, so these are a source of unpredictability. For instance, the number of paths explored may be different between 2 invocations, because the branching solver may have successfully excluded a path (unsat) in one run, but not in the next run (timeout).
+
+To eliminate the branching solver as a source of nondeterminism, you can try running with `halmos --solver-timeout-branching 0` (so you let the branching solver run until it returns either sat or unsat and don't accept unknown as an answer).
