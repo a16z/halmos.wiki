@@ -17,7 +17,7 @@ Workarounds:
 - you can try reducing the complexity of the code under test, in particular around looping and branching
 - you can try increasing the loop bound with the `--loop` option (but results may take longer)
 
-You can learn more about loop unrolling and bounded execution in [Formally Verifying Loops: Part 1](https://runtimeverification.com/blog/formally-verifying-loops-part-1) (runtimeverification.com)
+You can learn more about loop unrolling and bounded execution in [Formally Verifying Loops: Part 1](https://runtimeverification.com/blog/formally-verifying-loops-part-1)
 
 
 # unsupported-opcode
