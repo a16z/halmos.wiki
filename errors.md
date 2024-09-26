@@ -47,3 +47,7 @@ Halmos expects a single path out of the constructor, otherwise it's not clear wh
 Solutions:
 - avoid executing code in the constructor, especially if it introduces potential failure conditions. Instead, move it to `setUp()` and add `vm.assume()` calls to rule out the paths you don't want.
 - run with `halmos --solver-timeout-branching 0` (see [non-determinism](https://github.com/a16z/halmos/wiki/FAQ#is-halmos-deterministic))
+
+## Unsupported cheat code: calldata = 0x...
+
+Halmos supports only a subset of the Foundry cheatcodes. The list of currently supported cheatcodes can be found [here](https://github.com/a16z/halmos/wiki/Supported-Foundry-Cheatcodes).
